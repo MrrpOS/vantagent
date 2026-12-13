@@ -14,8 +14,8 @@ def main():
     setup_voice()
 
     tests = [
-        "what the current time",
-        # 'time rn',
+        # "what the current time",
+        "tell me a joke",
         # 'what is the time now'
     ]
 

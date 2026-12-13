@@ -8,6 +8,7 @@ dependencies = [
 	"piper-tts",
 	"infer_rvc_python",
 	"setuptools<81",
+	"pyjokes"
 ]
 
 [project.scripts]
