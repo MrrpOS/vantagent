@@ -3,6 +3,7 @@ from .utils.intents import parse_intent
 from .utils.response import generate_response
 from .utils.speech import setup_voice, generate_speech
 from .utils.rvc import convert_audio
+from .utils.wake import listen_wakeword
 
 
 def main():
@@ -13,10 +14,12 @@ def main():
 
     setup_voice()
 
+    listen_wakeword()
+
     tests = [
         # "what the current time",
-        "tell me a joke",
-        # 'what is the time now'
+        # "tell me a joke",
+        "roast me"
     ]
 
     for sentence in tests:

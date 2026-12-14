@@ -9,4 +9,15 @@ intents:
       - sentences:
         - "tell [me] [a] joke"
         - "make [me] laugh"
+  RoastMe:
+    data:
+      - sentences:
+        - "roast me"
+        - "tell [me] [a] roast"
+        - "insult me"
+        - "fuck you"
+        - "shut your bitch ass up"
+        - "sybau"
+        - "eat shit"
+        - "shut the fuck up"
   

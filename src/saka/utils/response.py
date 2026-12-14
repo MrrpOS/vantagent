@@ -1,4 +1,4 @@
-import hassil, pyjokes
+import hassil, pyjokes, pyroasts
 from datetime import datetime
 
 
@@ -13,6 +13,9 @@ def generate_response(intent: hassil.RecognizeResult | None) -> str:
         return f"The time now is {time.hour} {time.minute}"
     elif intent_name == "TellJoke":
         joke = pyjokes.get_joke()
-        return f"Here's a joke: {joke}"
+        return joke
+    elif intent_name == "RoastMe":
+        roast = pyroasts.get_roast()
+        return roast
     else:
         return "Sorry, I couldn't understand"
