@@ -13,6 +13,8 @@ dependencies = [
 	"pyaudio",
 	"numpy",
 	"pyroasts",
+	"sounddevice",
+	"soundfile",
 ]
 
 [project.scripts]

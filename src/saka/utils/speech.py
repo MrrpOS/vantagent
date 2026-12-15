@@ -1,5 +1,4 @@
 import os, subprocess, piper, wave, sys
-from pathlib import Path
 
 data_dir = "voices"
 
@@ -16,7 +15,7 @@ def generate_speech(text: str):
     with wave.open("audio/out.wav", "wb") as wav_file:
         voice.synthesize_wav(text, wav_file)
 
-
+    
 def download_voice():
     os.makedirs(data_dir, exist_ok=True)
 

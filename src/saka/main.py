@@ -3,7 +3,9 @@ from .utils.intents import parse_intent
 from .utils.response import generate_response
 from .utils.speech import setup_voice, generate_speech
 from .utils.rvc import convert_audio
-from .utils.wake import listen_wakeword
+
+# from .utils.wake import listen_wakeword
+from .utils.playback import playback_audio
 
 
 def main():
@@ -14,7 +16,7 @@ def main():
 
     setup_voice()
 
-    listen_wakeword()
+    # listen_wakeword()
 
     tests = [
         # "what the current time",
@@ -29,6 +31,7 @@ def main():
         generate_speech(response)
         # sample
         convert_audio("miku", "models/miku.pth", "models/miku.index")
+        playback_audio()
 
 
 if __name__ == "__main__":

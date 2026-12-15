@@ -7,7 +7,7 @@ from openwakeword.model import Model
 def listen_wakeword():
     download_models()
 
-    model = Model(wakeword_models=["hey_strontium"])
+    model = Model(wakeword_models=["hey_stron_tium"])
 
     CHUNK = 1280
     audio = pyaudio.PyAudio()
@@ -25,7 +25,7 @@ def listen_wakeword():
             audio_data = np.frombuffer(raw, dtype=np.int16)
 
             prediction = model.predict(audio_data)
-            if prediction["hey_strontium"] > 0.5:  # type: ignore
+            if prediction["hey_stron_tium"] > 0.5:  # type: ignore
                 print("Waked")
     except Exception as e:
         print(e)
