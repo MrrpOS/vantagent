@@ -4,3 +4,6 @@ voices/
 models/
 audio/
 *.pt
+.env
+.env.test
+.pytest_cache/

@@ -15,6 +15,9 @@ dependencies = [
 	"pyroasts",
 	"sounddevice",
 	"soundfile",
+	"requests",
+	"python-dotenv",
+	"pytest",
 ]
 
 [project.scripts]

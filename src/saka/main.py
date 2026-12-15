@@ -1,14 +1,15 @@
-import yaml, hassil
-from .utils.intents import parse_intent
-from .utils.response import generate_response
-from .utils.speech import setup_voice, generate_speech
-from .utils.rvc import convert_audio
-
-# from .utils.wake import listen_wakeword
-from .utils.playback import playback_audio
+import yaml, hassil, os
+from dotenv import load_dotenv
+from saka.utils.intents import parse_intent
+from saka.utils.response import generate_response
+from saka.utils.speech import setup_voice, generate_speech
+from saka.utils.rvc import convert_audio
+from saka.utils.playback import playback_audio
 
 
 def main():
+    load_dotenv()
+
     with open("intents.yaml", "r", encoding="utf-8") as f:
         intents_dict = yaml.safe_load(f)
 
@@ -16,12 +17,11 @@ def main():
 
     setup_voice()
 
-    # listen_wakeword()
-
     tests = [
         # "what the current time",
         # "tell me a joke",
-        "roast me"
+        # "roast me",
+        "turn on the kids bedroom lightstrip"
     ]
 
     for sentence in tests:

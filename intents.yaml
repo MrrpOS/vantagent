@@ -7,7 +7,7 @@ intents:
   TellJoke:
     data:
       - sentences:
-        - "tell [me] [a] joke"
+        - "(tell|make|say) [me] [a] joke"
         - "make [me] laugh"
   RoastMe:
     data:
@@ -20,4 +20,10 @@ intents:
         - "sybau"
         - "eat shit"
         - "shut the fuck up"
-  
+  HassTurnOn:
+    data:
+      - sentences:
+        - "(turn on|switch on) [the] {area} {device}"
+        - "(turn on|switch on) [the] {device} [in [the] {area}]"
+skip_words:
+  - "please"
