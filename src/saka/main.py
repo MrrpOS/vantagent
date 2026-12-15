@@ -21,7 +21,7 @@ def main():
         # "what the current time",
         # "tell me a joke",
         # "roast me",
-        "turn on the kids bedroom lightstrip"
+        "turn off living room fan"
     ]
 
     for sentence in tests:

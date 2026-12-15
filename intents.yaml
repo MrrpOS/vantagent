@@ -25,5 +25,10 @@ intents:
       - sentences:
         - "(turn on|switch on) [the] {area} {device}"
         - "(turn on|switch on) [the] {device} [in [the] {area}]"
+  HassTurnOff:
+    data:
+      - sentences:
+        - "(turn off|switch off) [the] {area} {device}"
+        - "(turn off|switch off) [the] {device} [in [the] {area}]"
 skip_words:
   - "please"
