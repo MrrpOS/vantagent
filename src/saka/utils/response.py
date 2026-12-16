@@ -1,6 +1,6 @@
 import hassil, pyjokes, pyroasts
 from datetime import datetime
-from saka.integrations.home_assistant import turn_on_device, turn_off_device
+from saka.integrations.home_assistant import process_ha_conversation
 
 
 def generate_response(intent: hassil.RecognizeResult | None) -> str:
@@ -22,26 +22,6 @@ def generate_response(intent: hassil.RecognizeResult | None) -> str:
         roast = pyroasts.get_roast()
         return roast
     elif intent_name == "HassTurnOn" or intent_name == "HassTurnOff":
-        area = slots.get("area")
-        device = slots.get("device")
-
-        if device is None:
-            return "Sorry, I couldn't find that device"
-
-        is_turn_on = intent_name == "HassTurnOn"
-
-        success = (
-            turn_on_device(area, device)
-            if is_turn_on
-            else turn_off_device(area, device)
-        )
-
-        device_name = f"{area if area is not None else ''} {device}"
-
-        return (
-            f"Successfully turned {'on' if is_turn_on else 'off'} {device_name}"
-            if success
-            else f"Failed to turn {'on' if is_turn_on else 'off'} {device_name}"
-        )
+        return process_ha_conversation(intent.original_text)
     else:
         return "Sorry, I couldn't understand"

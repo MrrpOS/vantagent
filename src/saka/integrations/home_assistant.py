@@ -39,29 +39,18 @@ def get_devices() -> list[str]:
     return devices
 
 
-def turn_on_device(area: str | None, device: str) -> bool:
+def process_ha_conversation(text: str) -> str:
     url = os.getenv("HOME_ASSISTANT_ADDRESS")
     token = os.getenv("HOME_ASSISTANT_TOKEN")
     headers = {"Authorization": f"Bearer {token}"}
 
     response = requests.post(
-        f"{url}/api/intent/handle",
+        f"{url}/api/conversation/process",
         headers=headers,
-        json={"name": "HassTurnOn", "data": {"area": area, "name": device}},
+        json={"text": text, "language": "en"},
     )
 
-    return response.ok
+    body = response.json()
+    message = body["response"]["speech"]["plain"]["speech"]
 
-
-def turn_off_device(area: str | None, device: str) -> bool:
-    url = os.getenv("HOME_ASSISTANT_ADDRESS")
-    token = os.getenv("HOME_ASSISTANT_TOKEN")
-    headers = {"Authorization": f"Bearer {token}"}
-
-    response = requests.post(
-        f"{url}/api/intent/handle",
-        headers=headers,
-        json={"name": "HassTurnOff", "data": {"area": area, "name": device}},
-    )
-
-    return response.ok
+    return message
