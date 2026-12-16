@@ -21,7 +21,20 @@ def generate_response(intent: hassil.RecognizeResult | None) -> str:
     elif intent_name == "RoastMe":
         roast = pyroasts.get_roast()
         return roast
-    elif intent_name == "HassTurnOn" or intent_name == "HassTurnOff":
+    elif (
+        intent_name == "HassTurnOn"
+        or intent_name == "HassTurnOff"
+        or intent_name == "HassChangeColor"
+    ):
         return process_ha_conversation(intent.original_text)
+    elif intent_name == "RepeatAfterMe":
+        repeat = slots.get("repeat")
+        return (
+            repeat
+            if repeat is not None
+            else "Please say the word you want me to repeat"
+        )
+    elif intent_name == "Cancel":
+        return "Okay"
     else:
         return "Sorry, I couldn't understand"

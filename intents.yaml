@@ -25,10 +25,36 @@ intents:
       - sentences:
         - "(turn on|switch on) [the] {area} {device}"
         - "(turn on|switch on) [the] {device} [in [the] {area}]"
+        - "(turn|switch) [the] {area} {device} on"
+        - "(turn|switch) [the] {device} [in [the] {area}] on"
   HassTurnOff:
     data:
       - sentences:
         - "(turn off|switch off) [the] {area} {device}"
         - "(turn off|switch off) [the] {device} [in [the] {area}]"
+        - "(turn|switch) [the] {area} {device} off"
+        - "(turn|switch) [the] {device} [in [the] {area}] off"
+  HassChangeColor:
+    data:
+      - sentences:
+        - "(set|change|make) [the] color [of] [the] {area} {device} [to] {color}"
+        - "(set|change|make) [the] color [of] [the] {device} [in [the] {area}] [to] {color}"
+  RepeatAfterMe:
+    data:
+      - sentences:
+        - "repeat [after] [me] {repeat}"
+  Cancel:
+    data:
+      - sentences:
+        - "(cancel|nevermind|never mind|stop|abort|forget it)"
+lists:
+  repeat:
+    wildcard: true
+  color:
+    wildcard: true
 skip_words:
   - "please"
+  - "can you"
+  - "could you"
+  - "hey"
+  - "yo"
