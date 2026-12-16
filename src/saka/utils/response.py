@@ -1,4 +1,4 @@
-import hassil, pyjokes, pyroasts
+import hassil, pyjokes, pyroasts, random
 from datetime import datetime
 from saka.integrations.home_assistant import process_ha_conversation
 
@@ -13,8 +13,8 @@ def generate_response(intent: hassil.RecognizeResult | None) -> str:
     }
 
     if intent_name == "GetTime":
-        time = datetime.now()
-        return f"The time now is {time.hour} {time.minute}"
+        now = datetime.now()
+        return f"The time now is {now.strftime('%I:%M:%S %p')}"
     elif intent_name == "GetDate":
         now = datetime.now()
         day = now.strftime("%A")
@@ -43,16 +43,87 @@ def generate_response(intent: hassil.RecognizeResult | None) -> str:
         )
     elif intent_name == "Cancel":
         return "Okay"
+    elif intent_name == "QuickMath":
+        operator = slots.get("operation")
+        if operator is None:
+            return "Please repeat your operator"
+
+        operator_map = {
+            "plus": add,
+            "added": add,
+            "add": add,
+            "minus": subtract,
+            "subtracted": subtract,
+            "subtract": subtract,
+            "times": multiply,
+            "multiplied": multiply,
+            "multiply": multiply,
+            "divide": divide,
+            "divided": divide,
+        }
+
+        number_one = slots.get("number_one")
+        number_two = slots.get("number_two")
+
+        if number_one is None or number_two is None:
+            return "Please state your numbers"
+
+        result = operator_map[operator](int(number_one), int(number_two))
+
+        return f"The answer is {result}"
+    elif intent_name == "WhoAreYou":
+        return "I'm Saka, your friendly Strontium assistant. My creators also call me Strontium Assistant Kool Assistant, spelt with a K because that's really cool. You can also call me Strontium."
+    elif intent_name == "DecideForMe":
+        indecisive_action = slots.get("indecisive_action")
+        if indecisive_action is None:
+            return "Please tell me what you want to ask the Magic 8 Ball"
+
+        responses = [
+            "It is certain",
+            "It is decidedly so",
+            "Without a doubt",
+            "Yes definitely",
+            "You may rely on it",
+            "As I see it, yes",
+            "Most likely",
+            "Outlook good",
+            "Yes",
+            "Signs point to yes",
+            "Reply hazy, try again",
+            "Ask again later",
+            "Better not tell you now",
+            "Cannot predict now",
+            "Concentrate and ask again",
+            "Don't count on it",
+            "My reply is no",
+            "My sources say no",
+            "Outlook not so good",
+            "Very doubtful",
+        ]
+
+        return f"{random.choice(responses)}, you should {indecisive_action}"
     else:
         return "Sorry, I couldn't understand"
 
 
 def get_date_name(date: int) -> str:
-    if date == 1:
-        return "1st"
-    elif date == 2:
-        return "2nd"
-    elif date == 3:
-        return "3rd"
-    else:
+    if 11 <= date <= 13:
         return f"{date}th"
+    suffix = {1: "st", 2: "nd", 3: "rd"}.get(date % 10, "th")
+    return f"{date}{suffix}"
+
+
+def add(number_one: int, number_two: int) -> float:
+    return number_one + number_two
+
+
+def subtract(number_one: int, number_two: int) -> float:
+    return number_one - number_two
+
+
+def multiply(number_one: int, number_two: int) -> float:
+    return number_one * number_two
+
+
+def divide(number_one: int, number_two: int) -> float:
+    return number_one / number_two

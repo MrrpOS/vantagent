@@ -52,10 +52,49 @@ intents:
     data:
       - sentences:
         - "(cancel|nevermind|never mind|stop|abort|forget it)"
+  QuickMath:
+    data:
+      - sentences:
+        - "[what] [is] {number_one} {operation} [by] {number_two}"
+        - "{operation} {number_one} and {number_two} [together]"
+  WhoAreYou:
+    data:
+      - sentences:
+        - "(what|who) are you"
+        - "what [is] your name"
+  DecideForMe:
+    data:
+      - sentences:
+        - "should i {indecisive_action}"
+        - "do you think i should {indecisive_action}"
+        - "ask the magic 8 ball [if] i [should] {indecisive_action}"
 lists:
   repeat:
     wildcard: true
   color:
+    wildcard: true
+  number_one:
+    range:
+      from: 0
+      to: 10000
+  number_two:
+    range:
+      from: 0
+      to: 10000
+  operation:
+    values:
+      - "plus"
+      - "added"
+      - "add"
+      - "minus"
+      - "subtracted"
+      - "subtract"
+      - "times"
+      - "multiplied"
+      - "multiply"
+      - "divide"
+      - "divided"
+  indecisive_action:
     wildcard: true
 skip_words:
   - "please"

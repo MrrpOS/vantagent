@@ -19,12 +19,15 @@ def main():
 
     tests = [
         # "what the current time",
-        "what is the day today",
+        # "what is the day today",
         # "tell me a joke",
         # "roast me",
         # "turn off dry kitchen pendant light",
         # "set the color of dry kitchen pendant light to blue",
         # "cancel",
+        # "what is ten plus 8",
+        # "who are you",
+        "should i publish my new video next week"
     ]
 
     for sentence in tests:
