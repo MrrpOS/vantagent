@@ -4,6 +4,11 @@ intents:
     data:
       - sentences:
         - "what [is] [the] [current] time [now]"
+  GetDate:
+    data:
+      - sentences:
+        - "what (date|day) [is] [it] [(today|now)]"
+        - "what [is] [the] (date|day) [(today|now)]"
   TellJoke:
     data:
       - sentences:

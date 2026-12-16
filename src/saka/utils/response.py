@@ -15,6 +15,13 @@ def generate_response(intent: hassil.RecognizeResult | None) -> str:
     if intent_name == "GetTime":
         time = datetime.now()
         return f"The time now is {time.hour} {time.minute}"
+    elif intent_name == "GetDate":
+        now = datetime.now()
+        day = now.strftime("%A")
+        date = get_date_name(now.day)
+        month = now.strftime("%B")
+        year = now.year
+        return f"The date today is {day}, the {date} of {month} {year}"
     elif intent_name == "TellJoke":
         joke = pyjokes.get_joke()
         return joke
@@ -38,3 +45,14 @@ def generate_response(intent: hassil.RecognizeResult | None) -> str:
         return "Okay"
     else:
         return "Sorry, I couldn't understand"
+
+
+def get_date_name(date: int) -> str:
+    if date == 1:
+        return "1st"
+    elif date == 2:
+        return "2nd"
+    elif date == 3:
+        return "3rd"
+    else:
+        return f"{date}th"
