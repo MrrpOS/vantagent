@@ -24,7 +24,9 @@ def on_wakeword(intents):
     generate_speech(response)
     convert_audio("miku", "models/miku.pth", "models/miku.index")
 
-    playback_audio()
+    playback_audio("audio/out_edited.wav")
+
+    print("Reached the end of on_wakeword")
 
 
 def main():

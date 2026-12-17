@@ -67,6 +67,15 @@ def audio_callback(indata: np.ndarray, frames: int, time, status: sd.CallbackFla
 
 
 def listen_to_audio():
+    global done_talking, is_speaking, recorded_chunks, start_time, end_time
+
+    done_talking = threading.Event()
+    is_speaking = False
+    recorded_chunks = []
+
+    start_time = 0
+    end_time = 0
+
     with sd.InputStream(
         samplerate=SAMPLE_RATE,
         channels=1,
