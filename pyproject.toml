@@ -10,7 +10,6 @@ dependencies = [
 	"setuptools<81",
 	"pyjokes",
 	"openwakeword",
-	"pyaudio",
 	"numpy",
 	"pyroasts",
 	"sounddevice",
@@ -18,7 +17,9 @@ dependencies = [
 	"requests",
 	"python-dotenv",
 	"pytest",
-	"word2number",
+	"faster-whisper",
+	"silero-vad",
+	"torch",
 ]
 
 [project.scripts]
