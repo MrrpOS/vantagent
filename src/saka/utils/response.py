@@ -1,5 +1,6 @@
 import hassil, pyjokes, pyroasts, random
 from datetime import datetime
+from num2words import num2words
 from saka.integrations.home_assistant import process_ha_conversation
 
 
@@ -14,7 +15,17 @@ def generate_response(intent: hassil.RecognizeResult | None) -> str:
 
     if intent_name == "GetTime":
         now = datetime.now()
-        return f"The time now is {now.strftime('%I:%M:%S %p')}"
+        hour = num2words(int(now.strftime("%I")))
+        minute = (
+            "o'clock"
+            if now.minute == 0
+            else (
+                f"oh {num2words(now.minute)}"
+                if now.minute < 10
+                else num2words(now.minute)
+            )
+        )
+        return f"The time now is {hour} {minute} {now.strftime('%p')}"
     elif intent_name == "GetDate":
         now = datetime.now()
         day = now.strftime("%A")

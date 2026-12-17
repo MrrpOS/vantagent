@@ -1,15 +1,15 @@
-import torch, threading
+import torch, threading, os
 import numpy as np
 import sounddevice as sd
 import soundfile as sf
 from faster_whisper import WhisperModel
 from silero_vad import load_silero_vad, VADIterator
 
-# cpu_threads = min(4, os.cpu_count() or 2)
+cpu_threads = min(4, os.cpu_count() or 2)
 
-# model = WhisperModel(
-#     "base", device="cpu", compute_type="int8", num_workers=1, cpu_threads=cpu_threads
-# )
+whisper_model = WhisperModel(
+    "base", device="cpu", compute_type="int8", num_workers=1, cpu_threads=cpu_threads
+)
 
 SAMPLE_RATE = 16000
 CHUNK_SIZE = 512
@@ -20,7 +20,10 @@ MAX_CHUNKS = int((MAX_RECORD_TIME * SAMPLE_RATE) / CHUNK_SIZE)
 
 vad_model = load_silero_vad()
 vad_iterator = VADIterator(
-    vad_model, sampling_rate=SAMPLE_RATE, min_silence_duration_ms=SILENCE_TIMEOUT
+    vad_model,
+    sampling_rate=SAMPLE_RATE,
+    min_silence_duration_ms=SILENCE_TIMEOUT,
+    threshold=SPEECH_THRESHOLD,
 )
 
 done_talking = threading.Event()
@@ -39,7 +42,7 @@ def audio_callback(indata: np.ndarray, frames: int, time, status: sd.CallbackFla
 
     chunk = indata[:, 0].copy()
 
-    audio_tensor = torch.from_numpy(indata[:, 0])
+    audio_tensor = torch.from_numpy(chunk)
 
     speech_dict = vad_iterator(audio_tensor, return_seconds=True)
 
@@ -86,4 +89,17 @@ def listen_to_audio():
             else np.array([], dtype=np.float32)
         )
 
-        sf.write("audio/spoken.wav", full_audio, SAMPLE_RATE, subtype="PCM_16")
+        if len(full_audio) > 0:
+            sf.write("audio/spoken.wav", full_audio, SAMPLE_RATE, subtype="PCM_16")
+
+
+def transcribe() -> str:
+    segments, info = whisper_model.transcribe("audio/spoken.wav", beam_size=5)
+    print(f"Language: {info.language}; Probability: {info.language_probability}")
+
+    words: list[str] = []
+
+    for segment in segments:
+        words.append(segment.text + " ")
+
+    return "".join(words)

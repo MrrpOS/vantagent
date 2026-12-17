@@ -20,6 +20,7 @@ dependencies = [
 	"faster-whisper",
 	"silero-vad",
 	"torch",
+	"num2words",
 ]
 
 [project.scripts]
